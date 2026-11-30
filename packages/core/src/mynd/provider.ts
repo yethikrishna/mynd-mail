@@ -183,7 +183,9 @@ export function createMyndProvider(
       return true;
     },
     async send(input) {
-      const out = await call(`/api/mail`, {
+      let out: any;
+      try {
+      out = await call(`/api/mail`, {
         method: "POST",
         body: JSON.stringify({
           to: input.to,
@@ -192,6 +194,9 @@ export function createMyndProvider(
           thread: input.threadId,
         }),
       });
+      } catch (e: any) {
+        throw new MailError("Mynd send failed: " + String(e?.message ?? e).slice(0, 200));
+      }
       return { id: out.id, threadId: input.threadId ?? out.id, sentAt: new Date().toISOString() };
     },
     async saveDraft(input) {

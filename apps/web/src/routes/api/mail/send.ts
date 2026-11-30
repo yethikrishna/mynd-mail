@@ -48,7 +48,7 @@ export const Route = createFileRoute("/api/mail/send")({
           }
           console.error("mail/send", error);
           return Response.json(
-            { error: "Unable to send. Check the address and try again." },
+            { error: "Unable to send. Check the address and try again." + (error instanceof Error ? " [" + error.message.slice(0, 160) + "]" : "") },
             { status: 400 },
           );
         }

@@ -52,6 +52,9 @@ export async function resolveMailAccount(
   user: SessionUser,
   accountId?: string | null,
 ) {
+  if (!accountId && user.id.startsWith("mynd:")) {
+    return (await listMailAccounts(user))[0];
+  }
   if (!accountId) {
     const [accounts, lastAccountId] = await Promise.all([
       listMailAccounts(user),

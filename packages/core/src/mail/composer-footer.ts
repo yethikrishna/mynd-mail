@@ -1,6 +1,6 @@
 import type { ComposeInput } from "./types";
 
-export const REDAKT_FOOTER_TEXT = "Sent from redakt.app";
+export const REDAKT_FOOTER_TEXT = "Sent with Mynd Mail";
 
 export function emptyComposeInput(includeRedaktFooter: boolean): ComposeInput {
   return {
