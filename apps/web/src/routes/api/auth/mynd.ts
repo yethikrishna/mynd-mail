@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 
+
+const httpRedirect = (to: string) =>
+  new Response(null, { status: 302, headers: { location: to } });
+
 const ISS = "https://id.mynd.web.id";
 const CLIENT = "redakt-mail";
 
@@ -23,7 +27,7 @@ export const Route = createFileRoute("/api/auth/mynd")({
         const code = url.searchParams.get("code");
         if (url.searchParams.get("logout")) {
           deleteCookie("mynd_rk", { path: "/" });
-          return Response.redirect(url.origin + "/", 302);
+          return httpRedirect(url.origin + "/");
         }
         if (!code) {
           const state = rnd(16);
@@ -45,7 +49,7 @@ export const Route = createFileRoute("/api/auth/mynd")({
             code_challenge: await sha(ver),
             code_challenge_method: "S256",
           });
-          return Response.redirect(ISS + "/authorize?" + q, 302);
+          return httpRedirect(ISS + "/authorize?" + q);
         }
         const [state, ver] = (getCookie("mynd_pk") ?? "").split(".");
         if (!state || state !== url.searchParams.get("state")) {
@@ -88,7 +92,7 @@ export const Route = createFileRoute("/api/auth/mynd")({
           maxAge: 3000,
         });
         deleteCookie("mynd_pk", { path: "/" });
-        return Response.redirect(url.origin + "/mail", 302);
+        return httpRedirect(url.origin + "/mail");
       },
     },
   },
