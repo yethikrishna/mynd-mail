@@ -153,7 +153,13 @@ function sanitizeResourceAttributes(
  * content and resource loads the mailbox owner has not approved.
  */
 export function sanitizeEmailHtml(html: string, allowRemoteImages = true) {
-  const root = DOMPurify.sanitize(html, {
+  // Mynd adaptation: the server-side DOMPurify shim (linkedom) cannot parse a
+  // bare fragment in WHOLE_DOCUMENT mode and returns null, so wrap fragments
+  // into a full document first. Full documents pass through unchanged.
+  const documentHtml = /<html[\s>]/i.test(html)
+    ? html
+    : `<!doctype html><html><head></head><body>${html}</body></html>`;
+  const root = DOMPurify.sanitize(documentHtml, {
     USE_PROFILES: { html: true },
     WHOLE_DOCUMENT: true,
     RETURN_DOM: true,
