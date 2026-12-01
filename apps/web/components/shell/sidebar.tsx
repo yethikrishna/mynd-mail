@@ -408,6 +408,12 @@ export function Sidebar({
                     <Menu.Icon><Icons.settings size={16} /></Menu.Icon>
                     <Menu.Label>Settings</Menu.Label>
                   </Menu.Item>
+                  <Menu.Item
+                    render={<a href="https://apps.mynd.web.id/mail/ui?v=mynd" />}
+                  >
+                    <Menu.Icon><Icons.archived size={16} /></Menu.Icon>
+                    <Menu.Label>Switch to Mynd view</Menu.Label>
+                  </Menu.Item>
                   <Menu.Separator />
                   <AccountSignOutMenuItem onSignOut={onSignOut} />
                 </Menu.Popup>
@@ -506,6 +512,12 @@ export function Sidebar({
             );
           })}
         </NavGroup>
+        <a
+          href="https://apps.mynd.web.id/mail/ui?v=mynd"
+          style={{ display: "block", padding: "12px 14px", fontSize: 13, opacity: 0.7 }}
+        >
+          Switch to Mynd view
+        </a>
       </div>
       </aside>
       <CreateCollectionDialog
