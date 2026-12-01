@@ -125,9 +125,9 @@ function sanitizeResourceAttributes(
   allowRemoteImages: boolean,
   onBlockedRemoteImage: () => void,
 ) {
-  for (const element of root.querySelectorAll<HTMLElement>(
+  for (const element of Array.from(root.querySelectorAll<HTMLElement>(
     RESOURCE_ATTRIBUTES.map((attribute) => `[${attribute}]`).join(","),
-  )) {
+  ))) {
     for (const attribute of RESOURCE_ATTRIBUTES) {
       const value = element.getAttribute(attribute);
       if (!value) continue;
@@ -170,7 +170,7 @@ export function sanitizeEmailHtml(html: string, allowRemoteImages = true) {
 
   sanitizeResourceAttributes(root, allowRemoteImages, markBlocked);
 
-  for (const element of root.querySelectorAll<HTMLElement>("[style]")) {
+  for (const element of Array.from(root.querySelectorAll<HTMLElement>("[style]"))) {
     const style = element.getAttribute("style");
     if (style) {
       element.setAttribute(
@@ -179,14 +179,14 @@ export function sanitizeEmailHtml(html: string, allowRemoteImages = true) {
       );
     }
   }
-  for (const style of root.querySelectorAll("style")) {
+  for (const style of Array.from(root.querySelectorAll("style"))) {
     style.textContent = sanitizeCss(
       style.textContent ?? "",
       allowRemoteImages,
       markBlocked,
     );
   }
-  for (const anchor of root.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+  for (const anchor of Array.from(root.querySelectorAll<HTMLAnchorElement>("a[href]"))) {
     anchor.target = "_blank";
     const rel = new Set(anchor.rel.split(/\s+/).filter(Boolean));
     rel.add("noopener");
