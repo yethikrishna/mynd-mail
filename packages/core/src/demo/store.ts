@@ -208,8 +208,12 @@ function load(): DemoFile {
 function persist() {
   if (isDemoSandboxMode()) return;
   const data = load();
-  mkdirSync(path.dirname(FILE), { recursive: true });
-  writeFileSync(FILE, JSON.stringify(data, null, 2));
+  try {
+    mkdirSync(path.dirname(FILE), { recursive: true });
+    writeFileSync(FILE, JSON.stringify(data, null, 2));
+  } catch {
+    // Read-only runtimes (Cloudflare Pages/Workers) keep the demo store in memory only.
+  }
 }
 
 export function findDemoUser(id: string) {
